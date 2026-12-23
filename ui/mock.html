@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Contoh halaman Tersimpan (mock)</title>
+<style>body{font:16px system-ui;margin:0;background:#fafafa;color:#17211f}.wrap{max-width:760px;margin:32px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #ddd;border-radius:16px;padding:20px}section{display:flex;gap:18px;align-items:center;margin-top:16px}
+button{border:0;background:none;cursor:pointer;padding:8px}svg{width:28px;height:28px}.next{position:fixed;right:24px;top:45%;width:48px;height:48px;border-radius:50%;background:#01796F;color:#fff;font-size:24px}
+#count{font-weight:700;color:#01796F}</style></head><body><div class="wrap">
+<h1>Tersimpan — contoh untuk latihan</h1><p>Ini halaman contoh lokal, bukan Instagram. Nama contoh: Raka.</p>
+<div class="card" role="dialog"><strong id="title">Postingan contoh 1</strong>
+<p id="count">Masih tersimpan: 5</p>
+<section>
+<button aria-label="Suka"><svg aria-label="Suka" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9C.9 8.9 2.6 5 6.2 5c2 0 3.4 1.1 4.3 2.4h3C14.4 6.1 15.8 5 17.8 5c3.6 0 5.3 3.9 3.7 7C19 16.4 12 21 12 21z" fill="none" stroke="#333" stroke-width="1.6"/></svg></button>
+<button aria-label="Komentar"><svg aria-label="Komentar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#333" stroke-width="1.6"/></svg></button>
+<button aria-label="Bagikan"><svg aria-label="Bagikan" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2.5-7.5z" fill="none" stroke="#333" stroke-width="1.6"/></svg></button>
+<button id="save" aria-label="Hapus dari tersimpan" style="margin-left:auto"><svg id="saveIcon" aria-label="Tersimpan" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="#01796F"/></svg></button>
+</section></div></div>
+<button class="next" id="next" aria-label="Berikutnya">›</button>
+<script>const TOTAL=5;let i=1;const saved=new Set([1,2,3,4,5]);const clicks=[];
+function render(){document.getElementById('title').textContent='Postingan contoh '+i;
+ document.getElementById('count').textContent='Masih tersimpan: '+saved.size;
+ document.getElementById('saveIcon').setAttribute('aria-label',saved.has(i)?'Tersimpan':'Simpan');}
+document.getElementById('save').onclick=()=>{clicks.push(i);if(saved.has(i))saved.delete(i);else saved.add(i);render();};
+document.getElementById('next').onclick=()=>{if(i<TOTAL)i++;render();};
+window.__mockState=()=>({post:i,saved:[...saved],clicks:[...clicks]});
+render();
+</script></body></html>

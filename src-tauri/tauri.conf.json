@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SaveSweep",
+  "version": "0.1.0",
+  "identifier": "app.savesweep.unsaver",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "SaveSweep",
+        "width": 960,
+        "height": 820,
+        "minWidth": 360,
+        "minHeight": 560,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "Utility",
+    "shortDescription": "Sweep your saved Instagram posts clean, one by one",
+    "longDescription": "SaveSweep helps you unsave saved Instagram posts one at a time with safety controls: preview first, a per-session limit, human-like delays, a Stop button, and a local log. Bilingual: Bahasa Indonesia and English. It never asks for your password, cookies, or token.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.png", "icons/icon.ico"],
+    "linux": {
+      "appimage": { "bundleMediaFramework": false },
+      "deb": { "depends": ["librsvg2-2"], "section": "utils" },
+      "rpm": { "depends": ["webkit2gtk4.1", "gtk3", "librsvg2"] }
+    },
+    "windows": {
+      "nsis": { "installMode": "currentUser" }
+    }
+  }
+}
