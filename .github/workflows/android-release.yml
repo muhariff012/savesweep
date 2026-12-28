@@ -40,7 +40,7 @@ jobs:
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKM" --licenses > /dev/null || true
           NDK="${NDK_VERSION:-$("$SDKM" --list 2>/dev/null | grep -oE 'ndk;2[89]\.[0-9]+\.[0-9]+' | sort -V | tail -1)}"
-          "$SDKM" --install "$NDK" > /dev/null
+          "$SDKM" --install "$NDK" "platforms;android-37.0" "build-tools;37.0.0"
           echo "NDK_HOME=$ANDROID_HOME/ndk/${NDK#ndk;}" >> "$GITHUB_ENV"
       - run: npm ci --ignore-scripts
       - run: cargo fetch --locked
