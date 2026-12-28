@@ -21,4 +21,10 @@ paths = ET.parse(SRC / "main/res/xml/file_paths.xml").getroot()
 need(all(p.tag == "cache-path" for p in paths), "FileProvider tidak membuka penyimpanan eksternal/root")
 dbg = ET.parse(SRC / "debug/AndroidManifest.xml").getroot()
 need([p.get(NS + "name") for p in dbg.findall("uses-permission")] == ["android.permission.INTERNET"], "INTERNET hanya di overlay debug")
+rel = ET.parse(SRC / "release/AndroidManifest.xml").getroot()
+rel_app = rel.find("application")
+rel_recv = [c for c in rel_app if c.tag == "receiver" and c.get(NS + "name") == "androidx.profileinstaller.ProfileInstallReceiver"]
+need(len(rel_recv) == 1 and rel_recv[0].get(NS + "exported") == "false"
+     and "android:exported" in (rel_recv[0].get(TOOLS + "replace") or ""),
+     'overlay rilis menutup ProfileInstallReceiver dengan tools:replace')
 sys.exit(1 if bad else 0)

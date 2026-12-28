@@ -41,7 +41,15 @@ else:
     m = m.replace("</application>", f'        {RECEIVER}\n    </application>', 1)
 write(MAIN, m)
 write(A / "debug/AndroidManifest.xml", '<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET" />\n</manifest>\n')
-write(A / "release/AndroidManifest.xml", '<?xml version="1.0" encoding="utf-8"?>\n<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <application android:networkSecurityConfig="@xml/network_security_config" />\n</manifest>\n')
+write(A / "release/AndroidManifest.xml", (
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n'
+    '    xmlns:tools="http://schemas.android.com/tools">\n'
+    '    <application android:networkSecurityConfig="@xml/network_security_config">\n'
+    f'        {RECEIVER}\n'
+    '    </application>\n'
+    '</manifest>\n'
+))
 write(A / "release/res/xml/network_security_config.xml", '<?xml version="1.0" encoding="utf-8"?>\n<network-security-config>\n    <base-config cleartextTrafficPermitted="false"><trust-anchors><certificates src="system" /></trust-anchors></base-config>\n</network-security-config>\n')
 write(A / "main/res/xml/file_paths.xml", '<?xml version="1.0" encoding="utf-8"?>\n<paths xmlns:android="http://schemas.android.com/apk/res/android">\n    <cache-path name="shared_cache" path="shared/" />\n</paths>\n')
 print("pengerasan Android selesai")
