@@ -1,0 +1,134 @@
+name: Release (Android + Windows + Linux)
+# Satu kali Run workflow: APK, installer Windows, dan paket Linux dibangun,
+# lalu semuanya otomatis masuk ke satu draft Release v<versi>.
+# Draft tidak diterbitkan otomatis; periksa asetnya lalu klik Publish release.
+permissions: {}
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versi tanpa awalan v"
+        required: true
+        default: "0.1.0"
+        type: string
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+jobs:
+  check-version:
+    name: Periksa versi aplikasi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Versi workflow harus sama dengan versi aplikasi
+        run: |
+          set -euo pipefail
+          echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Format versi harus X.Y.Z"; exit 1; }
+          python3 - <<'PY'
+          import json, os, pathlib, re, sys
+          version = os.environ["VERSION"]
+          root = pathlib.Path(".")
+          found = {
+              "package.json": json.loads((root / "package.json").read_text())["version"],
+              "src-tauri/tauri.conf.json": json.loads((root / "src-tauri/tauri.conf.json").read_text())["version"],
+          }
+          for rel in ["src-tauri/Cargo.toml", "crates/app/Cargo.toml", "crates/core/Cargo.toml"]:
+              match = re.search(r'(?m)^version\s*=\s*"([^"]+)"', (root / rel).read_text())
+              found[rel] = match.group(1) if match else "tidak ditemukan"
+          wrong = {path: value for path, value in found.items() if value != version}
+          if wrong:
+              print(f"::error::Versi aplikasi belum {version}: {wrong}")
+              sys.exit(1)
+          print(f"Versi aplikasi cocok: {version}")
+          PY
+  android:
+    name: Android APK
+    needs: check-version
+    permissions:
+      contents: read
+    uses: ./.github/workflows/android-release.yml
+    with:
+      version: ${{ inputs.version }}
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+  windows:
+    name: Windows installer
+    needs: check-version
+    permissions:
+      contents: read
+    uses: ./.github/workflows/windows-build.yml
+    with:
+      version: ${{ inputs.version }}
+  linux:
+    name: Linux packages
+    needs: check-version
+    permissions:
+      contents: read
+    uses: ./.github/workflows/linux-build.yml
+    with:
+      version: ${{ inputs.version }}
+  publish:
+    name: Masukkan semua aset ke draft Release
+    needs: [android, windows, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Unduh hasil ketiga build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "*-rilis"
+          path: release
+          merge-multiple: true
+      - name: Periksa aset lengkap dan buat checksum gabungan
+        run: |
+          set -euo pipefail
+          expected=(
+            "savesweep-${VERSION}-arm64.apk"
+            "savesweep-${VERSION}-windows-x64-setup.exe"
+            "savesweep-${VERSION}-linux-x86_64.AppImage"
+            "savesweep-${VERSION}-linux-x86_64.deb"
+            "savesweep-${VERSION}-linux-x86_64.rpm"
+          )
+          for file in "${expected[@]}"; do
+            test -s "release/$file" || { echo "::error::Aset hilang atau kosong: $file"; exit 1; }
+          done
+          rm -f release/SHA256SUMS release/SHA256SUMS-windows release/SHA256SUMS-linux
+          (cd release && sha256sum "${expected[@]}" | tee SHA256SUMS)
+          ls -lh release/
+      - name: Atestasi asal-usul build (hanya repo publik)
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            release/*.apk
+            release/*.exe
+            release/*.AppImage
+            release/*.deb
+            release/*.rpm
+      - name: Buat atau perbarui draft Release
+        run: |
+          set -euo pipefail
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            [ "$(gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = "true" ] || { echo "::error::Release v$VERSION sudah terbit; menolak menimpa asetnya."; exit 1; }
+            gh release edit "v$VERSION" --repo "$GITHUB_REPOSITORY" --title "SaveSweep v$VERSION"
+          else
+            gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --generate-notes --title "SaveSweep v$VERSION"
+          fi
+          gh release upload "v$VERSION" release/* --repo "$GITHUB_REPOSITORY" --clobber
+          echo "Semua aset masuk draft Release v$VERSION. Periksa lalu klik Publish release."

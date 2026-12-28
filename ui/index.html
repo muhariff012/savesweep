@@ -1,0 +1,129 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SaveSweep — sapu bersih postingan tersimpan</title>
+<style>
+:root{--green:#01796F;--bg:#f4faf8;--card:#fff;--text:#17211f;--muted:#5b6b67;--line:#dce8e4;--warn:#fff7e0}
+body.dark{--bg:#0a0a0a;--card:#171717;--text:#f2f5f4;--muted:#a7b5b0;--line:#2a2a2a;--warn:#2a230f}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+header{display:flex;gap:16px;align-items:center;padding-right:120px}
+header img{width:64px;height:64px;border-radius:16px}
+h1{margin:0;font-size:32px}h2{font-size:20px;margin:0 0 8px}.sub{color:var(--muted);margin:2px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:16px}
+.warn{background:var(--warn);border-color:#e8d28a}
+label{display:block;font-weight:600;margin:14px 0 6px}
+select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);font:inherit;min-height:48px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}@media(max-width:640px){.row2{grid-template-columns:1fr}}
+button{min-height:48px;padding:12px 20px;border:0;border-radius:12px;background:var(--green);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+button:focus-visible,select:focus-visible{outline:3px solid #f4c542;outline-offset:2px}
+ol{padding-left:22px}li{margin:8px 0}.muted{color:var(--muted)}
+.popup-demo{background:var(--green);color:#fff;border-radius:16px;padding:12px;max-width:340px;margin-top:12px}
+.popup-demo p{margin:0 0 10px;font-size:14px}
+.popup-demo .row{display:flex;gap:6px}
+.popup-demo button{flex:1.2;background:#fff;color:var(--green);min-height:48px;padding:8px 4px}
+.popup-demo button.small{flex:.7}
+</style></head><body><div class="wrap">
+<header><img src="logo.svg" alt="SaveSweep logo"><div><h1>SaveSweep</h1><p class="sub" data-i18n="tagline"></p></div></header>
+
+<section class="card"><h2 data-i18n="settings"></h2>
+<div class="row2">
+<div><label for="lang" data-i18n="language"></label>
+<select id="lang"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></div>
+<div><label data-i18n="theme"></label><button class="ghost" id="theme" type="button"></button></div>
+</div>
+<p class="muted" data-i18n="settingsNote"></p>
+</section>
+
+<section class="card warn"><h2 data-i18n="warnTitle"></h2><p data-i18n-html="warnBody"></p></section>
+
+<section class="card"><h2 data-i18n="howTitle"></h2>
+<ol>
+<li data-i18n-html="step1"></li>
+<li data-i18n-html="step2"></li>
+<li data-i18n-html="step3"></li>
+<li data-i18n-html="step4"></li>
+<li data-i18n-html="step5"></li>
+<li data-i18n-html="step6"></li>
+</ol>
+<div class="popup-demo" aria-hidden="true">
+<p data-i18n="popupStatus"></p>
+<div class="row">
+<button type="button" data-i18n="start"></button>
+<button type="button" data-i18n="stop"></button>
+<button type="button" class="small">⚙</button>
+<button type="button" class="small">×</button>
+</div></div>
+<p class="muted" data-i18n="popupNote"></p>
+</section>
+
+<section class="card"><h2 data-i18n="desktopTitle"></h2><p data-i18n="desktopBody"></p></section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const STR={
+id:{
+ title:'SaveSweep — sapu bersih postingan tersimpan',
+ tagline:'Sapu bersih postingan Instagram yang tersimpan, satu persatu, dengan tenang. Tanpa menyalin script.',
+ settings:'Pengaturan', language:'Bahasa', theme:'Tema',
+ themeDark:'Tema Hitam', themeLight:'Tema Putih',
+ settingsNote:'Pilihan bahasa dan tema tersimpan di perangkat ini. Kecepatan, batas, dan pratinjau diatur di tombol ⚙ Popup.',
+ warnTitle:'Baca dulu, ini penting',
+ warnBody:'Instagram tidak menyediakan cara resmi untuk unsave massal. SaveSweep <strong>tidak pernah meminta password, cookie, atau token</strong>. Otomasi tetap berisiko pembatasan akun, jadi tidak ada janji 100% aman. Mulai dari pratinjau, batas kecil, dan berhenti bila Instagram memberi peringatan.',
+ howTitle:'Cara pakai di Android',
+ step1:'Tekan tombol <strong>⚙ Popup</strong> di kanan atas aplikasi ini.',
+ step2:'Atur <strong>kecepatan unsave</strong>, <strong>batas per sesi</strong>, dan <strong>mode pratinjau</strong>. Biarkan pratinjau menyala untuk percobaan pertama.',
+ step3:'Beri dua izin yang diminta: <strong>popup di atas Instagram</strong> dan <strong>Aksesibilitas SaveSweep</strong>. Aplikasi menjelaskan dulu sebelum membuka pengaturan Android.',
+ step4:'Tekan <strong>Tampilkan popup lalu buka Instagram</strong>. Di Instagram buka <strong>Profil → Tersimpan</strong>.',
+ step5:'Popup kecil muncul di layar. Tekan <strong>Mulai</strong>. SaveSweep mengecek dulu kamu benar di halaman Tersimpan, lalu membuka postingan satu persatu dan melepas simpanannya.',
+ step6:'<strong>Berhenti</strong> menghentikan saat itu juga. <strong>⚙</strong> berhenti lalu kembali ke aplikasi SaveSweep. <strong>×</strong> berhenti dan menghilangkan popup.',
+ popupStatus:'Pratinjau menyala: tidak ada yang di-unsave. Buka Profil → Tersimpan, lalu tekan Mulai.',
+ start:'Mulai', stop:'Berhenti',
+ popupNote:'Contoh popup kecilnya. Popup asli hanya tampil saat Instagram di depan, bisa digeser, dan hilang sendiri bila kamu keluar dari Instagram.',
+ desktopTitle:'Di Windows dan Linux',
+ desktopBody:'Popup di atas Instagram hanya ada di Android. Versi desktop dipakai untuk membaca panduan dan pengaturan bahasa/tema; unsave-nya tetap dari HP Android.'
+},
+en:{
+ title:'SaveSweep — sweep your saved posts clean',
+ tagline:'Sweep your saved Instagram posts clean, one by one, calmly. No script to copy.',
+ settings:'Settings', language:'Language', theme:'Theme',
+ themeDark:'Dark theme', themeLight:'Light theme',
+ settingsNote:'Language and theme are saved on this device. Speed, limit, and preview live behind the ⚙ Popup button.',
+ warnTitle:'Read this first, it matters',
+ warnBody:'Instagram offers no official way to unsave in bulk. SaveSweep <strong>never asks for your password, cookies, or token</strong>. Automation still risks account restrictions, so there is no 100% safety promise. Start with preview, a small limit, and stop if Instagram warns you.',
+ howTitle:'How to use it on Android',
+ step1:'Press the <strong>⚙ Popup</strong> button at the top right of this app.',
+ step2:'Set the <strong>unsave speed</strong>, <strong>limit per session</strong>, and <strong>preview mode</strong>. Leave preview on for the first try.',
+ step3:'Grant the two permissions it asks for: <strong>popup over Instagram</strong> and <strong>SaveSweep Accessibility</strong>. The app explains each one before opening Android settings.',
+ step4:'Press <strong>Show the popup and open Instagram</strong>. In Instagram open <strong>Profile → Saved</strong>.',
+ step5:'The small popup appears. Press <strong>Start</strong>. SaveSweep checks you really are on the Saved page, then opens posts one by one and unsaves them.',
+ step6:'<strong>Stop</strong> halts immediately. <strong>⚙</strong> stops and returns to the SaveSweep app. <strong>×</strong> stops and removes the popup.',
+ popupStatus:'Preview is on: nothing will be unsaved. Open Profile → Saved, then press Start.',
+ start:'Start', stop:'Stop',
+ popupNote:'This is what the small popup looks like. The real one only shows while Instagram is in front, can be dragged, and hides itself when you leave Instagram.',
+ desktopTitle:'On Windows and Linux',
+ desktopBody:'The popup over Instagram is Android-only. The desktop version is for the guide and language/theme settings; unsaving still happens on your Android phone.'
+}};
+let lang='id';
+function themeLabel(){$('theme').textContent=document.body.classList.contains('dark')?STR[lang].themeLight:STR[lang].themeDark;}
+function applyLang(next){
+ lang=(next==='en')?'en':'id';
+ document.documentElement.lang=lang;
+ document.title=STR[lang].title;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=STR[lang][el.dataset.i18n];});
+ document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=STR[lang][el.dataset.i18nHtml];});
+ $('lang').value=lang;
+ try{localStorage.setItem('savesweep-lang',lang);}catch(e){}
+ themeLabel();
+}
+$('lang').addEventListener('change',()=>applyLang($('lang').value));
+$('theme').onclick=()=>{document.body.classList.toggle('dark');
+ try{localStorage.setItem('savesweep-theme',document.body.classList.contains('dark')?'dark':'light');}catch(e){}
+ themeLabel();};
+(function init(){
+ let saved=null,theme=null;
+ try{saved=localStorage.getItem('savesweep-lang');theme=localStorage.getItem('savesweep-theme');}catch(e){}
+ const q=new URLSearchParams(location.search);
+ if(theme==='dark')document.body.classList.add('dark');
+ applyLang(q.get('lang')||saved||'id');
+})();
+</script></body></html>
