@@ -47,7 +47,8 @@ it. There is no 100% safety promise.
   logs, it does not click unsave.
 - **Per-session limit** defaults to 20, maximum 100. Delays between actions
   are 2.5–4.5 seconds and adjustable.
-- The **Stop button** is always visible while the script runs.
+- The green popup always shows a **Stop button** (halts the session
+  immediately) and an **× button** (stops and removes the popup at once).
 - The script **stops automatically** if a captcha, warning, or action limit
   appears. It never bypasses captchas, limits, or Instagram checks.
 - After a session, download the **local log** of unsaved links so you can
@@ -62,11 +63,18 @@ it. There is no 100% safety promise.
 2. Set the limit and delays; leave preview mode on for the first try.
 3. Paste links to preview the plan, tick the confirmation, click
    **Create session script**, then **Copy script**.
-4. Open Instagram in your browser, log in yourself, go to your profile →
-   **Saved**, open the first post.
-5. Press F12 → **Console** tab, paste the script, press Enter. The green
-   SaveSweep bar appears.
-6. Watch the session. Press **Stop** any time. Download the log when done.
+4. Open Instagram in your computer browser and log in yourself. Do not
+   open a post yet — the script works from the Saved grid.
+5. Press F12 → **Console** tab, paste the script, press Enter. The script
+   checks first whether you really are on the **Saved** page; if not, it
+   opens your Saved page automatically — once there, paste the script once
+   more and press Enter.
+6. On the Saved page the script opens posts one by one, unsaves each,
+   closes it, and moves to the next until the session limit. While
+   **Preview mode** is on it only counts and unsaves nothing; turn preview
+   off in step 2 and create a new script to really unsave.
+7. Watch the session. Press **Stop** to halt immediately, or **×** to stop
+   and remove the popup. Download the log when done.
 
 Safe practice without an account: run the local server mode
 (`cargo run -p savesweep-server`) and open `http://127.0.0.1:47821/mock`,
@@ -147,7 +155,8 @@ menghilangkannya. Tidak ada janji 100% aman.
   menghitung dan mencatat, tidak mengklik unsave.
 - **Batas per sesi** bawaan 20, maksimal 100. Jeda antar aksi 2,5–4,5
   detik dan bisa diatur.
-- **Tombol Berhenti** selalu terlihat selama script berjalan.
+- Popup hijau selalu punya **tombol Berhenti** (menghentikan sesi saat itu
+  juga) dan **tombol ×** (menghentikan sekaligus menghilangkan popup).
 - Script **berhenti otomatis** bila muncul captcha, peringatan, atau batas
   tindakan. Ia tidak mengakali captcha, batas, atau pemeriksaan Instagram.
 - Selesai sesi, unduh **log lokal** berisi tautan yang dilepas supaya bisa
@@ -162,11 +171,19 @@ menghilangkannya. Tidak ada janji 100% aman.
 2. Atur batas dan jeda; biarkan mode pratinjau menyala untuk percobaan pertama.
 3. Tempel tautan untuk pratinjau rencana, centang konfirmasi, klik
    **Buat script sesi**, lalu **Salin script**.
-4. Buka Instagram di browser kamu, login sendiri, masuk profil →
-   **Tersimpan**, buka postingan pertama.
-5. Tekan F12 → tab **Console**, tempel script, Enter. Bilah hijau
-   SaveSweep muncul.
-6. Awasi sesi. Tekan **Berhenti** kapan pun. Unduh log saat selesai.
+4. Buka Instagram di browser komputer, login sendiri. Jangan buka
+   postingan dulu — script bekerja dari grid halaman Tersimpan.
+5. Tekan F12 → tab **Console**, tempel script, Enter. Script mengecek dulu
+   apakah kamu benar di halaman **Tersimpan**; bila belum, ia membuka
+   halaman Tersimpan kamu otomatis — setelah sampai di sana, tempel script
+   sekali lagi lalu Enter.
+6. Di halaman Tersimpan, script membuka postingan satu persatu, melepas
+   simpanannya, menutupnya, lalu lanjut ke berikutnya sampai batas sesi.
+   Selama **Mode pratinjau** menyala script hanya menghitung dan tidak
+   melepas apa pun; matikan pratinjau di langkah 2 dan buat script baru
+   untuk melepas sungguhan.
+7. Awasi sesi. Tekan **Berhenti** untuk berhenti saat itu juga, atau **×**
+   untuk berhenti sekaligus menghilangkan popup. Unduh log saat selesai.
 
 Latihan aman tanpa akun: jalankan mode server lokal
 (`cargo run -p savesweep-server`) lalu buka `http://127.0.0.1:47821/mock`,

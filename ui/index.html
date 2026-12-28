@@ -60,9 +60,10 @@ ol{padding-left:22px}li{margin:6px 0}.muted{color:var(--muted)}#status{font-weig
 <li data-i18n-html="run1"></li>
 <li data-i18n-html="run2"></li>
 <li data-i18n-html="run3"></li>
-<li data-i18n="run4"></li>
+<li data-i18n-html="run4"></li>
+<li data-i18n-html="run5"></li>
 </ol>
-<p class="muted" data-i18n="runNote"></p>
+<p class="muted" data-i18n-html="runNote"></p>
 </section>
 </div>
 <script>
@@ -80,18 +81,19 @@ id:{
  minDelay:'Jeda minimum (detik)', maxDelay:'Jeda maksimum (detik)',
  dry:'<strong>Mode pratinjau (dry-run)</strong> — script hanya menghitung dan mencatat, tidak mengklik unsave. Matikan hanya bila sudah yakin.',
  step2:'2. Pratinjau daftar',
- linksNote:'Tempel tautan postingan tersimpan (satu per baris) untuk melihat rencana sesi. Kosong juga boleh: script bekerja pada postingan yang sedang terbuka.',
+ linksNote:'Tempel tautan postingan tersimpan (satu per baris) untuk melihat rencana sesi. Kosong juga boleh: script bekerja dari grid halaman Tersimpan, membuka postingan satu persatu.',
  plan:(n,total,dry)=>'Rencana: '+n+' dari '+total+' tautan'+(dry?' (pratinjau, tidak di-unsave).':'.'),
  confirm:'Saya paham risikonya dan ingin membuat script sesi ini.',
  make:'Buat script sesi', copy:'Salin script',
  scriptPlaceholder:'Script akan muncul di sini',
  confirmFirst:'Centang konfirmasi dulu.', scriptReady:'Script siap disalin.', copied:'Script tersalin.',
  step3:'3. Jalankan di browser kamu',
- run1:'Buka Instagram, login sendiri, masuk ke profil → <strong>Tersimpan</strong>, buka postingan pertama.',
- run2:'Tekan <strong>F12</strong> → tab <strong>Console</strong>. Bila diminta, ketik <code>allow pasting</code> lalu Enter.',
- run3:'Tempel script, Enter. Bilah hijau SaveSweep muncul dengan tombol <strong>Berhenti</strong> yang selalu terlihat.',
- run4:'Selesai: unduh log dari bilah itu, isinya tautan yang dilepas supaya bisa disimpan lagi manual.',
- runNote:'Script berhenti sendiri saat batas tercapai, postingan habis, atau muncul captcha/peringatan. Ia tidak mengakali captcha atau batas Instagram.'
+ run1:'Buka Instagram di browser komputer, login sendiri. <strong>Jangan buka postingan dulu</strong> — script bekerja dari grid halaman Tersimpan.',
+ run2:'Tekan <strong>F12</strong> → tab <strong>Console</strong>. Bila diminta, ketik <code>allow pasting</code> lalu Enter. Tempel script, lalu Enter.',
+ run3:'Script <strong>mengecek dulu</strong> apakah kamu benar di halaman <strong>Tersimpan</strong>. Bila belum, ia membuka halaman Tersimpan kamu otomatis — setelah sampai di sana, <strong>tempel script sekali lagi</strong> lalu Enter.',
+ run4:'Di halaman Tersimpan, script membuka postingan <strong>satu persatu</strong>, melepas simpanannya, menutupnya, lalu lanjut ke berikutnya sampai batas sesi.',
+ run5:'Popup hijau selalu punya tombol <strong>Berhenti</strong> (menghentikan sesi saat itu juga) dan tombol <strong>×</strong> di kanan (menghentikan sekaligus menghilangkan popup). Selesai: unduh log dari popup itu.',
+ runNote:'Penting: selama <strong>Mode pratinjau</strong> menyala, script hanya menghitung dan TIDAK melepas apa pun. Untuk melepas sungguhan, matikan pratinjau di langkah 1, buat script baru, lalu tempel lagi. Script juga berhenti sendiri saat batas tercapai, postingan habis, atau muncul captcha/peringatan. Ia tidak mengakali captcha atau batas Instagram.'
 },
 en:{
  title:'SaveSweep — sweep your saved posts clean',
@@ -105,18 +107,19 @@ en:{
  minDelay:'Minimum delay (seconds)', maxDelay:'Maximum delay (seconds)',
  dry:'<strong>Preview mode (dry-run)</strong> — the script only counts and logs, it does not click unsave. Turn it off only when you are sure.',
  step2:'2. Preview the list',
- linksNote:'Paste saved-post links (one per line) to see the session plan. Empty is fine too: the script works on the post currently open.',
+ linksNote:'Paste saved-post links (one per line) to see the session plan. Empty is fine too: the script works from the Saved grid, opening posts one by one.',
  plan:(n,total,dry)=>'Plan: '+n+' of '+total+' links'+(dry?' (preview, nothing will be unsaved).':'.'),
  confirm:'I understand the risk and want to create this session script.',
  make:'Create session script', copy:'Copy script',
  scriptPlaceholder:'The script will appear here',
  confirmFirst:'Tick the confirmation first.', scriptReady:'Script ready to copy.', copied:'Script copied.',
  step3:'3. Run it in your browser',
- run1:'Open Instagram, log in yourself, go to your profile → <strong>Saved</strong>, open the first post.',
- run2:'Press <strong>F12</strong> → <strong>Console</strong> tab. If asked, type <code>allow pasting</code> then Enter.',
- run3:'Paste the script, press Enter. The green SaveSweep bar appears with an always-visible <strong>Stop</strong> button.',
- run4:'When done: download the log from that bar; it lists the unsaved links so you can save them again manually.',
- runNote:'The script stops on its own when the limit is reached, posts run out, or a captcha/warning appears. It never bypasses captchas or Instagram limits.'
+ run1:'Open Instagram in your computer browser and log in yourself. <strong>Do not open a post yet</strong> — the script works from the Saved grid.',
+ run2:'Press <strong>F12</strong> → <strong>Console</strong> tab. If asked, type <code>allow pasting</code> then Enter. Paste the script, then Enter.',
+ run3:'The script <strong>checks first</strong> whether you really are on the <strong>Saved</strong> page. If not, it opens your Saved page automatically — once there, <strong>paste the script once more</strong> and press Enter.',
+ run4:'On the Saved page, the script opens posts <strong>one by one</strong>, unsaves each, closes it, and moves to the next until the session limit.',
+ run5:'The green popup always has a <strong>Stop</strong> button (halts the session immediately) and an <strong>×</strong> button on the right (stops and removes the popup at once). When done, download the log from the popup.',
+ runNote:'Important: while <strong>Preview mode</strong> is on, the script only counts and unsaves NOTHING. To really unsave, turn preview off in step 1, create a new script, and paste it again. The script also stops on its own when the limit is reached, posts run out, or a captcha/warning appears. It never bypasses captchas or Instagram limits.'
 }};
 let lang='id';
 function plan(){const lines=[...new Set($('links').value.split('\n').map(s=>s.trim()).filter(Boolean))];
